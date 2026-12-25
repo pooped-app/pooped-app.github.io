@@ -1,112 +1,678 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pooped? / 随你便 — Minimalist Daily Poop Tracker</title>
-  <style>
-    :root {
-      --bg: #faf8f5;
-      --card: #ffffff;
-      --text: #1f1b18;
-      --muted: #6c635b;
-      --accent: #8b5a2b;
-      --border: #e8e1d9;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #141210;
-        --card: #1e1b18;
-        --text: #f4efe9;
-        --muted: #a69c92;
-        --accent: #c88d55;
-        --border: #302a25;
-      }
-    }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-    }
-    main {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 48px 20px 80px;
-    }
-    .hero {
-      text-align: center;
-      margin-bottom: 36px;
-    }
-    .hero-emoji { font-size: 64px; margin-bottom: 12px; }
-    h1 { font-size: 2rem; margin: 0 0 8px; }
-    .subtitle { color: var(--muted); font-size: 1.05rem; margin: 0; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
-      margin-bottom: 18px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-bottom: 24px;
-    }
-    .nav {
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-      margin-top: 28px;
-      font-weight: 600;
-    }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-top: 40px;
-    }
-  </style>
+  <title>Pooped? · 随你便 — Minimalist Daily Poop Tracker for iPhone</title>
+  <meta name="description" content="Free, ad-free 1-tap minimalist daily poop tracker for iOS with 6 surprise animations, 9 3D Collectible Thrones, privacy-safe share cards, widgets, and optional iCloud Circles." />
+  <meta property="og:title" content="Pooped? · 随你便 — Minimalist 1-Tap Poop Tracker" />
+  <meta property="og:description" content="100% free. Zero ads. Zero accounts. 3D Collectible Throne Museum & private iCloud sync." />
+  <meta property="og:image" content="https://pooped-app.github.io/assets/icon-light.png" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Sticky Frosted-Glass Apple Navigation -->
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-icon">
+          <img class="icon-light" src="assets/icon-light.png" alt="Pooped? App Icon" />
+          <img class="icon-dark" src="assets/icon-dark.png" alt="Pooped? App Icon" />
+        </span>
+        <span data-en>Pooped?</span>
+        <span data-zh>随你便</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features"><span data-en>Features</span><span data-zh>功能亮点</span></a>
+        <a href="#museum"><span data-en>3D Museum</span><span data-zh>3D 宝座馆</span></a>
+        <a href="#privacy"><span data-en>Privacy</span><span data-zh>隐私架构</span></a>
+        <a href="support.html"><span data-en>Support</span><span data-zh>帮助支持</span></a>
+      </nav>
+
+      <div class="nav-controls">
+        <div class="segmented" role="group" aria-label="Language">
+          <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-set-lang="zh" aria-pressed="false">中文</button>
+        </div>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme">☾</button>
+        <a href="#download" class="nav-cta" data-open-download>
+          <span data-en>Get Free</span>
+          <span data-zh>免费获取</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
   <main>
+    <!-- Hero Section -->
     <section class="hero">
-      <div class="hero-emoji">💩</div>
-      <h1>Pooped? · 随你便</h1>
-      <p class="subtitle">Free 1-tap minimalist daily poop tracker. Zero ads. Zero accounts. 3D Collectible Thrones.<br/>完全免费 · 极简一键如厕打卡日历 · 无广告 · 免注册 · 3D 宝座收藏馆</p>
-      <div class="nav">
-        <a href="privacy.html">Privacy Policy / 隐私政策</a>
-        <a href="support.html">Support &amp; FAQ / 帮助支持</a>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span data-en>iOS · Free Forever · Zero Ads</span>
+            <span data-zh>iOS 原生 · 完全免费 · 零广告</span>
+          </div>
+
+          <div class="hero-app-badge">
+            <div class="hero-squircle">
+              <img class="icon-light" src="assets/icon-light.png" alt="Pooped? App Icon" />
+              <img class="icon-dark" src="assets/icon-dark.png" alt="Pooped? App Icon" />
+            </div>
+            <div class="hero-app-meta">
+              <strong data-en>Pooped? · 随你便</strong>
+              <strong data-zh>随你便 · Pooped?</strong>
+              <span data-en>Minimalist 1-Tap Poop Tracker</span>
+              <span data-zh>极简一键如厕打卡日历</span>
+            </div>
+          </div>
+
+          <h1>
+            <span data-en>Daily relief,<br /><span class="gradient-text">elevated.</span></span>
+            <span data-zh>一键打卡，<br /><span class="gradient-text">轻松如厕。</span></span>
+          </h1>
+
+          <p class="hero-lead">
+            <span data-en>A delightfully minimalist daily bathroom tracker crafted for joy—not clinical forms. One tap to log, nine 3D Collectible Thrones to unlock, and total privacy built in.</span>
+            <span data-zh>拒绝繁琐的医疗表单，回归轻松纯粹的日常打卡。一键记录、6 种随机趣味动画、9 座可旋转冲水的 3D 限量马桶，零广告、免注册、守护你的极致隐私。</span>
+          </p>
+
+          <div class="hero-actions">
+            <a href="#download" class="btn btn-primary" data-open-download>
+              <svg width="17" height="20" viewBox="0 0 17 20" fill="currentColor" aria-hidden="true">
+                <path d="M13.94 10.55c-.02-2.16 1.77-3.21 1.85-3.26-1.01-1.48-2.58-1.68-3.14-1.7-1.33-.14-2.61.79-3.29.79-.68 0-1.72-.77-2.84-.75-1.46.02-2.81.85-3.56 2.16-1.52 2.63-.39 6.53 1.09 8.67.72 1.05 1.58 2.22 2.71 2.18 1.09-.04 1.5-.7 2.81-.7 1.31 0 1.68.7 2.83.68 1.17-.02 1.91-1.06 2.63-2.11.83-1.21 1.17-2.38 1.19-2.44-.03-.01-2.26-.87-2.28-3.52zM11.79 4.18c.6-.73 1.01-1.74.9-2.75-.87.04-1.93.58-2.55 1.31-.55.64-1.04 1.67-.91 2.66.97.07 1.96-.49 2.56-1.22z"/>
+              </svg>
+              <span data-en>Coming Soon on App Store</span>
+              <span data-zh>即将上线 App Store</span>
+            </a>
+            <a href="#museum" class="btn btn-secondary">
+              <span data-en>Explore 3D Museum →</span>
+              <span data-zh>逛逛 3D 宝座馆 →</span>
+            </a>
+          </div>
+
+          <div class="hero-pills">
+            <span>✓ <span data-en>No Account Needed</span><span data-zh>无需注册账号</span></span>
+            <span>✓ <span data-en>Face ID Lock</span><span data-zh>面容 ID 隐私锁</span></span>
+            <span>✓ <span data-en>Private iCloud Sync</span><span data-zh>iCloud 私有同步</span></span>
+          </div>
+        </div>
+
+        <!-- Live Interactive iPhone 16 Pro Demo -->
+        <div class="phone-stage">
+          <div class="phone-glow" aria-hidden="true"></div>
+          <div class="iphone-frame" role="region" aria-label="Interactive Pooped? iOS App Preview">
+            <div class="iphone-screen">
+              <div class="iphone-statusbar">
+                <span>9:41</span>
+                <div class="dynamic-island" aria-hidden="true"></div>
+                <span>5G · 100%</span>
+              </div>
+
+              <div class="app-header">
+                <span id="demo-phone-title" class="app-header-title">Today</span>
+                <span id="demo-streak-pill" class="streak-pill">🔥 <span id="demo-streak-val">14d</span></span>
+              </div>
+
+              <div class="app-screen-body">
+                <!-- PANE 1: TODAY -->
+                <div class="app-pane active" data-pane="today">
+                  <div class="week-strip" aria-label="7-day activity">
+                    <div class="week-day"><span>M</span><div class="week-dot l1">1</div></div>
+                    <div class="week-day"><span>T</span><div class="week-dot l2">2</div></div>
+                    <div class="week-day"><span>W</span><div class="week-dot l1">1</div></div>
+                    <div class="week-day"><span>T</span><div class="week-dot l1">1</div></div>
+                    <div class="week-day"><span>F</span><div class="week-dot l2">2</div></div>
+                    <div class="week-day"><span>S</span><div class="week-dot l1">1</div></div>
+                    <div class="week-day"><span>S</span><div id="demo-today-dot" class="week-dot l1 today">1</div></div>
+                  </div>
+
+                  <div id="demo-tap-stage" class="tap-stage">
+                    <div id="demo-tap-ring" class="tap-ring" aria-hidden="true"></div>
+                    <button id="demo-tap-btn" class="poop-tap-btn" type="button" aria-label="Tap to log a session">
+                      <img class="icon-light" src="assets/icon-light.png" alt="" />
+                      <img class="icon-dark" src="assets/icon-dark.png" alt="" />
+                    </button>
+                    <div class="tap-caption">
+                      <span data-en>Tap to log instantly</span>
+                      <span data-zh>轻点一下，完成打卡</span>
+                    </div>
+                    <div id="demo-today-count" class="tap-sub">1 logged today · Tap to try</div>
+                  </div>
+
+                  <div class="mood-row" aria-label="Optional vibe tags">
+                    <button type="button" class="mood-chip active"><span class="e">😌</span><span data-en>Smooth</span><span data-zh>顺畅</span></button>
+                    <button type="button" class="mood-chip"><span class="e">🚀</span><span data-en>Express</span><span data-zh>秒杀</span></button>
+                    <button type="button" class="mood-chip"><span class="e">👑</span><span data-en>Royal</span><span data-zh>畅快</span></button>
+                    <button type="button" class="mood-chip"><span class="e">😤</span><span data-en>Tough</span><span data-zh>费劲</span></button>
+                    <button type="button" class="mood-chip"><span class="e">🌶️</span><span data-en>Spicy</span><span data-zh>火辣</span></button>
+                  </div>
+
+                  <div class="quote-card">
+                    <div class="quote-label">
+                      <span data-en>Toilet Wisdom</span>
+                      <span data-zh>马桶箴言</span>
+                    </div>
+                    <div id="demo-quote-text">“Five minutes of peace on the throne can fix almost any mood.”</div>
+                  </div>
+                </div>
+
+                <!-- PANE 2: CALENDAR -->
+                <div class="app-pane" data-pane="calendar">
+                  <div class="mini-cal-grid" aria-label="Monthly heatmap">
+                    <div class="mini-cal-cell l1">1</div><div class="mini-cal-cell l2">2</div><div class="mini-cal-cell l1">3</div><div class="mini-cal-cell">4</div><div class="mini-cal-cell l1">5</div><div class="mini-cal-cell l3">6</div><div class="mini-cal-cell l1">7</div>
+                    <div class="mini-cal-cell l2">8</div><div class="mini-cal-cell l1">9</div><div class="mini-cal-cell l1">10</div><div class="mini-cal-cell l2">11</div><div class="mini-cal-cell l1">12</div><div class="mini-cal-cell l1">13</div><div class="mini-cal-cell l2">14</div>
+                    <div class="mini-cal-cell l1">15</div><div class="mini-cal-cell l1">16</div><div class="mini-cal-cell l3">17</div><div class="mini-cal-cell l1">18</div><div class="mini-cal-cell l2">19</div><div class="mini-cal-cell l1">20</div><div class="mini-cal-cell l1">21</div>
+                    <div class="mini-cal-cell l2">22</div><div class="mini-cal-cell l1">23</div><div class="mini-cal-cell l1">24</div><div class="mini-cal-cell l2">25</div><div class="mini-cal-cell l4">26</div><div class="mini-cal-cell">27</div><div class="mini-cal-cell">28</div>
+                  </div>
+                  <div class="mini-stat-row">
+                    <div class="mini-stat">
+                      <small><span data-en>30-Day Rhythm</span><span data-zh>30 天规律</span></small>
+                      <strong>1.3 / <span data-en>day</span><span data-zh>天</span></strong>
+                    </div>
+                    <div class="mini-stat">
+                      <small><span data-en>Peak Hour</span><span data-zh>黄金时段</span></small>
+                      <strong>🌅 08:15</strong>
+                    </div>
+                  </div>
+                  <div class="quote-card">
+                    <div class="quote-label"><span data-en>Backfill Anytime</span><span data-zh>随时补记</span></div>
+                    <span data-en>Tap any square to add notes, switch vibes, or backfill a missed day.</span>
+                    <span data-zh>轻点日历上的任意一天，随时补记、编辑心情或回看私密备注。</span>
+                  </div>
+                </div>
+
+                <!-- PANE 3: AWARDS -->
+                <div class="app-pane" data-pane="awards">
+                  <div class="mini-throne-grid">
+                    <div class="mini-throne-tile">
+                      <div class="mini-throne-orb" style="background:linear-gradient(145deg,#f9e39e,#c9942c)">👑</div>
+                      <span data-en>18K Gold</span><span data-zh>18K 纯金</span>
+                    </div>
+                    <div class="mini-throne-tile">
+                      <div class="mini-throne-orb" style="background:linear-gradient(145deg,#4b5563,#0ea5e9)">🤖</div>
+                      <span data-en>Cyber Bidet</span><span data-zh>智能座驾</span>
+                    </div>
+                    <div class="mini-throne-tile">
+                      <div class="mini-throne-orb" style="background:linear-gradient(145deg,#d7ebe2,#598d78)">🌿</div>
+                      <span data-en>Celadon</span><span data-zh>青瓷雅座</span>
+                    </div>
+                    <div class="mini-throne-tile">
+                      <div class="mini-throne-orb" style="background:linear-gradient(145deg,#3b5998,#13244a)">🌙</div>
+                      <span data-en>Cobalt</span><span data-zh>霁蓝青花</span>
+                    </div>
+                    <div class="mini-throne-tile">
+                      <div class="mini-throne-orb" style="background:linear-gradient(145deg,#d94a38,#541210)">🌶️</div>
+                      <span data-en>Cinnabar</span><span data-zh>朱砂玄玉</span>
+                    </div>
+                    <div class="mini-throne-tile">
+                      <div class="mini-throne-orb" style="background:linear-gradient(145deg,#b5835a,#5e3a1e)">🪵</div>
+                      <span data-en>Outhouse</span><span data-zh>复古旱厕</span>
+                    </div>
+                  </div>
+                  <div class="quote-card">
+                    <div class="quote-label"><span data-en>360° Interactive 3D</span><span data-zh>360° 立体交互</span></div>
+                    <span data-en>Spin, flush, and export gallery-grade Collectible Cards straight to Photos.</span>
+                    <span data-zh>支持 360° 旋转赏玩与互动冲水，一键导出隐私安全的高清收藏卡。</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive iOS Tab Bar -->
+              <div class="iphone-tabbar" role="tablist">
+                <button type="button" class="iphone-tab active" data-tab="today" role="tab">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z"/></svg>
+                  <span data-en>Today</span><span data-zh>今天</span>
+                </button>
+                <button type="button" class="iphone-tab" data-tab="calendar" role="tab">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h2v2h6V2h2v2h3a2 2 0 012 2v14a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2h3V2zm13 8H4v10h16V10z"/></svg>
+                  <span data-en>Calendar</span><span data-zh>日历</span>
+                </button>
+                <button type="button" class="iphone-tab" data-tab="awards" role="tab">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 4h3v4a5 5 0 01-4 4.9A6 6 0 0113 16.9V19h4v2H7v-2h4v-2.1a6 6 0 01-4-4A5 5 0 013 8V4h3V2h12v2zM5 6v2a3 3 0 002.1 2.86A6.1 6.1 0 017 9.5V6H5zm14 0h-2v3.5c0 .47-.04.93-.1 1.36A3 3 0 0019 8V6z"/></svg>
+                  <span data-en>Awards</span><span data-zh>成就</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="phone-hint">
+            <span>👆</span>
+            <span data-en>Interactive preview — tap the icon or switch tabs</span>
+            <span data-zh>真实交互预览 — 试试点击图标或切换底部标签</span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="grid">
-      <div class="card">
-        <h3>⚡ 1-Tap Logging / 一键打卡</h3>
-        <p>Log in one tap with 6 surprise animations, optional mood tags, inline notes, and talking toilet wisdom.</p>
-      </div>
-      <div class="card">
-        <h3>🏆 3D Throne Museum / 限量宝座</h3>
-        <p>Collect, spin, and flush 9 3D toilets—from Rustic Outhouse &amp; Squat Pan to the 100-day Solid 18K Gold Throne—and export gallery-grade Collectible Share Cards.</p>
-      </div>
-      <div class="card">
-        <h3>🔒 Private by Design / 极致隐私</h3>
-        <p>100% free, zero servers, zero tracking, zero ads. Optional Face ID lock and private Apple iCloud sync.</p>
-      </div>
-      <div class="card">
-        <h3>👥 Opt-In Circles / 趣味圈子</h3>
-        <p>Optionally share live streak status with partners or family via Apple iCloud Share links—private notes never leave your device.</p>
+    <!-- Apple-Style Bento Grid Features -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">
+            <span data-en>Crafted for iOS</span>
+            <span data-zh>精雕细琢的 iOS 体验</span>
+          </div>
+          <h2>
+            <span data-en>Minimalist on the surface.<br />Delightful underneath.</span>
+            <span data-zh>表面极简克制，<br />细节处处彩蛋。</span>
+          </h2>
+          <p>
+            <span data-en>Native SwiftUI speed, tactile haptics, and thoughtful touches that turn an everyday habit into a quiet moment of fun.</span>
+            <span data-zh>原生 SwiftUI 丝滑手感、细腻触感反馈，把每天最私密的片刻，变成轻松解压的小确幸。</span>
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Card 1: 1-Tap & Vibes -->
+          <article class="bento-card col-7 reveal">
+            <div>
+              <div class="bento-eyebrow"><span data-en>1-Tap Logging</span><span data-zh>一键极速打卡</span></div>
+              <h3>
+                <span data-en>One tap. Six surprise animations.</span>
+                <span data-zh>轻点即记，6 种随机惊喜动画。</span>
+              </h3>
+              <p>
+                <span data-en>Log in under a second with 10-second quick undo, inline private notes, playful vibe tags, and talking toilet wisdom. Even spam-tapping hides a secret Easter egg.</span>
+                <span data-zh>一秒完成打卡，支持 10 秒内一键撤销、原地写私密备注、挑选趣味体感标签，还有会讲冷笑话的「马桶箴言」——连狂点按钮都藏着彩蛋。</span>
+              </p>
+            </div>
+            <div class="vibe-pills-showcase">
+              <span class="vibe-pill">😌 <span data-en>Smooth</span><span data-zh>顺畅</span></span>
+              <span class="vibe-pill">🚀 <span data-en>Express</span><span data-zh>秒杀</span></span>
+              <span class="vibe-pill">👑 <span data-en>Royal</span><span data-zh>畅快</span></span>
+              <span class="vibe-pill">😤 <span data-en>Tough</span><span data-zh>费劲</span></span>
+              <span class="vibe-pill">🌶️ <span data-en>Spicy</span><span data-zh>火辣</span></span>
+            </div>
+          </article>
+
+          <!-- Card 2: 100% Free -->
+          <article class="bento-card col-5 reveal">
+            <div>
+              <div class="bento-eyebrow"><span data-en>Honest Software</span><span data-zh>纯粹免费</span></div>
+              <h3>
+                <span data-en>Zero ads. Zero subscriptions.</span>
+                <span data-zh>无广告，无订阅，无套路。</span>
+              </h3>
+              <p>
+                <span data-en>Version 1.0 ships completely free with every single 3D throne, widget, and circle feature unlocked.</span>
+                <span data-zh>v1.0 完全免费开放，所有 3D 宝座、桌面小组件与亲友圈子功能统统无门槛体验。</span>
+              </p>
+            </div>
+            <div class="big-zero-grid">
+              <div class="zero-stat">
+                <span class="num">$0</span>
+                <span class="lbl"><span data-en>Forever</span><span data-zh>免费使用</span></span>
+              </div>
+              <div class="zero-stat">
+                <span class="num">0</span>
+                <span class="lbl"><span data-en>Ads</span><span data-zh>广告弹窗</span></span>
+              </div>
+              <div class="zero-stat">
+                <span class="num">0</span>
+                <span class="lbl"><span data-en>Trackers</span><span data-zh>数据追踪</span></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: Calendar & Heatmap -->
+          <article class="bento-card col-5 reveal">
+            <div>
+              <div class="bento-eyebrow"><span data-en>Rhythm &amp; Insights</span><span data-zh>日历与规律</span></div>
+              <h3>
+                <span data-en>Your year, mapped in warm ceramic squares.</span>
+                <span data-zh>年度热力图，一眼看清 30 天节奏。</span>
+              </h3>
+              <p>
+                <span data-en>Explore monthly calendars, yearly heatmaps, 30-day cadence, and your personal Peak Throne Time.</span>
+                <span data-zh>支持月度打卡日历、年度热力图、30 天频次统计与专属「黄金如厕时段」洞察。</span>
+              </p>
+            </div>
+            <div class="heatmap-wrap" aria-hidden="true">
+              <div class="heatmap-grid">
+                <div class="hm-cell l1"></div><div class="hm-cell l2"></div><div class="hm-cell l1"></div><div class="hm-cell l3"></div><div class="hm-cell l1"></div><div class="hm-cell"></div><div class="hm-cell l1"></div><div class="hm-cell l2"></div><div class="hm-cell l1"></div><div class="hm-cell l2"></div><div class="hm-cell l4"></div><div class="hm-cell l1"></div><div class="hm-cell l2"></div><div class="hm-cell l1"></div>
+                <div class="hm-cell l2"></div><div class="hm-cell l1"></div><div class="hm-cell l1"></div><div class="hm-cell l2"></div><div class="hm-cell l3"></div><div class="hm-cell l1"></div><div class="hm-cell l1"></div><div class="hm-cell"></div><div class="hm-cell l2"></div><div class="hm-cell l1"></div><div class="hm-cell l2"></div><div class="hm-cell l3"></div><div class="hm-cell l1"></div><div class="hm-cell l2"></div>
+                <div class="hm-cell l1"></div><div class="hm-cell l3"></div><div class="hm-cell l2"></div><div class="hm-cell l1"></div><div class="hm-cell l1"></div><div class="hm-cell l2"></div><div class="hm-cell l4"></div><div class="hm-cell l1"></div><div class="hm-cell l1"></div><div class="hm-cell l3"></div><div class="hm-cell l1"></div><div class="hm-cell l2"></div><div class="hm-cell l2"></div><div class="hm-cell l1"></div>
+                <div class="hm-cell"></div><div class="hm-cell l1"></div><div class="hm-cell l2"></div><div class="hm-cell l2"></div><div class="hm-cell l1"></div><div class="hm-cell l3"></div><div class="hm-cell l1"></div><div class="hm-cell l2"></div><div class="hm-cell l2"></div><div class="hm-cell l1"></div><div class="hm-cell l1"></div><div class="hm-cell l3"></div><div class="hm-cell l2"></div><div class="hm-cell l4"></div>
+              </div>
+              <div class="heatmap-foot">
+                <span>🌅 <span data-en>Peak: Morning</span><span data-zh>活跃：清晨</span></span>
+                <span>🔥 30d <span data-en>streak</span><span data-zh>连胜</span></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4: Interactive Widgets -->
+          <article class="bento-card col-7 reveal">
+            <div>
+              <div class="bento-eyebrow"><span data-en>Widgets</span><span data-zh>桌面与锁屏小组件</span></div>
+              <h3>
+                <span data-en>Log right from your Home Screen.</span>
+                <span data-zh>不用打开 App，主屏幕一键打卡。</span>
+              </h3>
+              <p>
+                <span data-en>Check your daily count and active streak on your Lock Screen, or tap the interactive Home Screen widget to record instantly.</span>
+                <span data-zh>抬手查看连胜天数与今日进度，支持 iOS 交互式桌面小组件，轻点一下即可后台完成记录。</span>
+              </p>
+            </div>
+            <div class="widgets-stage">
+              <div class="ios-widget">
+                <div class="ios-widget-top">
+                  <span>Pooped?</span>
+                  <span>🔥</span>
+                </div>
+                <div>
+                  <div class="ios-widget-big">14</div>
+                  <div style="font-size:0.75rem;color:var(--ink-muted);margin-top:4px;">
+                    <span data-en>Day Streak</span><span data-zh>天连续打卡</span>
+                  </div>
+                </div>
+              </div>
+              <div class="ios-widget">
+                <div class="ios-widget-top">
+                  <span data-en>TODAY · 1 LOGGED</span>
+                  <span data-zh>今日 · 已打卡 1 次</span>
+                  <span>😌</span>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                  <div>
+                    <div style="font-weight:700;font-size:0.95rem;">
+                      <span data-en>Quick Log</span><span data-zh>快速记录</span>
+                    </div>
+                    <div style="font-size:0.74rem;color:var(--ink-muted);">
+                      <span data-en>Last: 08:14 AM</span><span data-zh>上次：08:14</span>
+                    </div>
+                  </div>
+                  <div class="ios-widget-btn">💩 <span data-en>Log +1</span><span data-zh>打卡 +1</span></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 5: Opt-in Private Circles -->
+          <article class="bento-card col-6 reveal">
+            <div>
+              <div class="bento-eyebrow"><span data-en>Opt-In Circles</span><span data-zh>可选亲友圈子</span></div>
+              <h3>
+                <span data-en>Check in with your favorite humans.</span>
+                <span data-zh>和另一半或好友，默默互相关心。</span>
+              </h3>
+              <p>
+                <span data-en>Invite partners or family via native Apple iCloud Share links. Send playful 1-tap preset nudges and compete for the Weekly Streak Crown. Private notes never leave your device.</span>
+                <span data-zh>通过原生 Apple iCloud 共享链接组建私密小圈，同步实时连胜状态、发送预设趣味提醒、争夺每周连胜王冠。你的私密文字备注永不上传。</span>
+              </p>
+            </div>
+            <div class="circles-preview">
+              <div class="circle-row">
+                <div class="circle-user">
+                  <div class="circle-avatar">🦊</div>
+                  <div class="circle-meta">
+                    <strong>Alex</strong>
+                    <span><span data-en>Logged 12m ago · 😌 Smooth</span><span data-zh>12 分钟前打卡 · 😌 顺畅</span></span>
+                  </div>
+                </div>
+                <span class="circle-badge">👑 21d</span>
+              </div>
+              <div class="circle-row">
+                <div class="circle-user">
+                  <div class="circle-avatar">🐻</div>
+                  <div class="circle-meta">
+                    <strong>Mina</strong>
+                    <span><span data-en>2 today · 🚀 Express</span><span data-zh>今日 2 次 · 🚀 秒杀</span></span>
+                  </div>
+                </div>
+                <span class="circle-badge">🔥 14d</span>
+              </div>
+              <div class="nudge-row">
+                <span class="nudge-pill">🧻 <span data-en>Pass Paper</span><span data-zh>递纸</span></span>
+                <span class="nudge-pill">💧 <span data-en>Drink Water!</span><span data-zh>多喝水！</span></span>
+                <span class="nudge-pill">🎉 <span data-en>Nice Streak</span><span data-zh>连胜加油</span></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 6: Built for Privacy -->
+          <article class="bento-card col-6 reveal">
+            <div>
+              <div class="bento-eyebrow"><span data-en>Native Architecture</span><span data-zh>原生安全架构</span></div>
+              <h3>
+                <span data-en>Locked by Face ID. Synced via Apple iCloud.</span>
+                <span data-zh>面容 ID 上锁，Apple iCloud 私有同步。</span>
+              </h3>
+              <p>
+                <span data-en>Your data lives on your iPhone and syncs privately across your Apple devices via your own iCloud container. Export to CSV anytime.</span>
+                <span data-zh>数据默认仅保存于你的设备本地，并通过你个人的 Apple iCloud 私有库跨设备同步，随时可一键导出完整 CSV 备份。</span>
+              </p>
+            </div>
+            <div class="security-list">
+              <div class="sec-item"><span class="sec-icon">🔐</span><span data-en>Face ID / Passcode</span><span data-zh>面容 ID 隐私锁</span></div>
+              <div class="sec-item"><span class="sec-icon">☁️</span><span data-en>Private CloudKit</span><span data-zh>iCloud 私有同步</span></div>
+              <div class="sec-item"><span class="sec-icon">📄</span><span data-en>1-Tap CSV Export</span><span data-zh>一键导出 CSV</span></div>
+              <div class="sec-item"><span class="sec-icon">🌐</span><span data-en>EN &amp; 简体中文</span><span data-zh>中英双语原生适配</span></div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <footer>
-      <p>Pooped? (随你便) is a lighthearted personal habit tracker for fun and daily mindfulness—not medical advice.</p>
-      <p>Contact: <a href="mailto:astrojacobli@gmail.com?subject=Pooped%3F%20Feedback">astrojacobli@gmail.com</a> · <a href="https://github.com/pooped-app">GitHub</a> · &copy; 2026 Jiaxuan Li</p>
-    </footer>
+    <!-- Cinema Dark Section: 3D Throne Museum -->
+    <section id="museum" class="museum-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">
+            <span data-en>3D Collectible Throne Museum</span>
+            <span data-zh>3D 限量宝座博物馆</span>
+          </div>
+          <h2>
+            <span data-en>Nine sculptural thrones.<br />From rustic pit to 18K gold.</span>
+            <span data-zh>九座 3D 限量马桶。<br />从复古旱厕到 18K 纯金。</span>
+          </h2>
+          <p>
+            <span data-en>Spin them 360°, trigger interactive flushes, and export gallery-grade holographic Collectible Cards—engineered to stay 100% privacy-safe.</span>
+            <span data-zh>在应用内 360° 自由旋转、互动冲水，还能一键生成暖白画廊或暗黑镭射收藏分享卡——绝不泄露任何时间、次数与隐私备注。</span>
+          </p>
+        </div>
+
+        <div class="museum-layout reveal">
+          <!-- Interactive Tilt Collectible Card -->
+          <div class="card-showcase-wrap">
+            <div class="card-style-switch" role="group" aria-label="Collectible card finish">
+              <button type="button" data-card-style="obsidian" class="active">
+                <span data-en>Holo Dark</span><span data-zh>暗黑镭射</span>
+              </button>
+              <button type="button" data-card-style="linen">
+                <span data-en>Gallery Linen</span><span data-zh>暖白画廊</span>
+              </button>
+            </div>
+
+            <div id="collectible-card" class="collectible-card style-obsidian">
+              <div class="holo-sheen" aria-hidden="true"></div>
+              <div class="card-watermark" aria-hidden="true"></div>
+
+              <div class="cc-top">
+                <span id="cc-no">NO. 15</span>
+                <span data-en>3D THRONE MUSEUM</span>
+                <span data-zh>3D 马桶博物馆</span>
+              </div>
+
+              <div class="cc-emblem-stage">
+                <div id="cc-medallion" class="cc-medallion" style="background:linear-gradient(145deg, #f9e39e 0%, #d4a03a 52%, #8e6115 100%);">👑</div>
+                <div id="cc-edition" class="cc-edition-pill">SOLID 18K GOLD THRONE</div>
+              </div>
+
+              <div class="cc-body">
+                <h3 id="cc-title" class="cc-title">Centurion</h3>
+                <p id="cc-criteria" class="cc-criteria">Keep a 100-day streak</p>
+              </div>
+
+              <div class="cc-footer">
+                <span>Pooped? · 随你便</span>
+                <span>2026.12</span>
+              </div>
+            </div>
+
+            <div class="card-privacy-note">
+              <span data-en>Move pointer across card to shift holographic foil. Share cards never include log times, daily counts, or notes.</span>
+              <span data-zh>移动光标可体验卡片 3D 倾斜与镭射光影。导出分享卡默认不包含具体排便时间、次数或备注。</span>
+            </div>
+          </div>
+
+          <!-- 9-Throne Selector -->
+          <div>
+            <div class="throne-picker-head">
+              <h3>
+                <span data-en>Inspect the 9-piece collection</span>
+                <span data-zh>点击预览全套 9 座典藏宝座</span>
+              </h3>
+              <p>
+                <span data-en>Each throne unlocks through playful real-life milestones—plus 6 Apple Fitness–inspired turned metal medals.</span>
+                <span data-zh>通过有趣的日常里程碑逐步解锁，另有 6 枚精工车削金属勋章等你收藏。</span>
+              </p>
+            </div>
+            <div id="throne-grid" class="throne-grid" aria-label="9 Collectible Thrones"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy Pillar Section -->
+    <section id="privacy" class="section privacy-pillar">
+      <div class="container">
+        <div class="reveal">
+          <div class="shield-emblem" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+          </div>
+          <div class="section-header" style="margin-bottom:0;">
+            <div class="section-kicker"><span data-en>Privacy by Design</span><span data-zh>隐私即底线</span></div>
+            <h2>
+              <span data-en>What happens in the bathroom<br />stays on your iPhone.</span>
+              <span data-zh>洗手间里的小秘密，<br />只留在你自己的手机里。</span>
+            </h2>
+            <p>
+              <span data-en>App Store Privacy Nutrition Label: <strong>Data Not Collected</strong>. Zero backend servers, zero third-party SDKs, zero analytics.</span>
+              <span data-zh>App Store 隐私标签：<strong>不收集任何数据</strong>。无自建服务器、无第三方统计 SDK、无跨应用追踪。</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="pillars-grid reveal">
+          <div class="pillar-card">
+            <h3><span data-en>Zero Backend Servers</span><span data-zh>零自建服务器</span></h3>
+            <p>
+              <span data-en>The developer literally cannot see, query, or decrypt your entries. Everything lives in SwiftData on your device and your private Apple iCloud.</span>
+              <span data-zh>开发者从技术上完全无法查看或访问你的任何记录。数据仅存储于本地 SwiftData 与你的个人 iCloud 私有库。</span>
+            </p>
+          </div>
+          <div class="pillar-card">
+            <h3><span data-en>Notes Never Shared</span><span data-zh>私密备注永不外泄</span></h3>
+            <p>
+              <span data-en>Even when you opt into Circles with family or friends, only live check-in summaries sync via Apple CloudKit. Text notes stay strictly local.</span>
+              <span data-zh>即便你主动加入亲友圈子，通过 Apple CloudKit 同步的也仅有实时打卡摘要，文字备注永远不会离开你的设备。</span>
+            </p>
+          </div>
+          <div class="pillar-card">
+            <h3><span data-en>Add-Only Photos</span><span data-zh>相册仅限写入</span></h3>
+            <p>
+              <span data-en>Saving a Collectible Card requests write-only permission. Pooped? never reads your photo library and never puts sensitive stats on exported cards.</span>
+              <span data-zh>保存收藏分享卡仅申请相册写入权限，绝不读取你的现有照片，且卡片画面绝不含具体时间与次数。</span>
+            </p>
+          </div>
+        </div>
+
+        <div style="margin-top:34px;" class="reveal">
+          <a href="privacy.html" class="btn btn-secondary">
+            <span data-en>Read Full Privacy Policy →</span>
+            <span data-zh>阅读完整隐私政策 →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA Banner -->
+    <section class="section" style="padding-top:16px;">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <div class="cta-banner-icon">
+            <img class="icon-light" src="assets/icon-light.png" alt="Pooped? App Icon" />
+            <img class="icon-dark" src="assets/icon-dark.png" alt="Pooped? App Icon" />
+          </div>
+          <h2>
+            <span data-en>Ready for a lighter day?</span>
+            <span data-zh>准备好开启轻松的一天了吗？</span>
+          </h2>
+          <p>
+            <span data-en>Free forever, ad-free, and lovingly built for iPhone. Join the 1-tap movement.</span>
+            <span data-zh>完全免费、零广告、为 iPhone 倾心打造的极简如厕日历。</span>
+          </p>
+          <div class="hero-actions" style="justify-content:center;margin-bottom:0;">
+            <a href="#download" class="btn btn-primary" data-open-download>
+              <span data-en>Coming Soon on App Store</span>
+              <span data-zh>即将登陆 App Store</span>
+            </a>
+            <a href="support.html" class="btn btn-secondary">
+              <span data-en>Support &amp; FAQ</span>
+              <span data-zh>帮助与常见问题</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- Apple-Style Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-disclaimer">
+        <span data-en>Pooped? (随你便) is a lighthearted personal habit tracker for fun and daily mindfulness. It does not provide medical advice, diagnosis, or treatment.</span>
+        <span data-zh>「随你便」(Pooped?) 是一款轻松有趣的个人习惯记录工具，仅供日常娱乐与自我观察，不构成任何医疗建议、诊断或治疗。</span>
+      </p>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Jiaxuan Li · Pooped? / 随你便</span>
+        <div class="footer-links">
+          <a href="index.html"><span data-en>Overview</span><span data-zh>首页</span></a>
+          <a href="privacy.html"><span data-en>Privacy Policy</span><span data-zh>隐私政策</span></a>
+          <a href="support.html"><span data-en>Support &amp; FAQ</span><span data-zh>帮助与支持</span></a>
+          <a href="mailto:astrojacobli@gmail.com?subject=Pooped%3F%20Feedback"><span data-en>Contact</span><span data-zh>联系作者</span></a>
+          <a href="https://github.com/pooped-app" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Coming Soon App Store Modal Sheet -->
+  <div id="appstore-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-title">
+    <div class="modal-sheet">
+      <div class="cta-banner-icon" style="width:64px;height:64px;margin-bottom:8px;">
+        <img class="icon-light" src="assets/icon-light.png" alt="Pooped?" />
+        <img class="icon-dark" src="assets/icon-dark.png" alt="Pooped?" />
+      </div>
+      <h3 id="modal-title">
+        <span data-en>Launching on the App Store Soon</span>
+        <span data-zh>即将正式登陆 App Store</span>
+      </h3>
+      <p>
+        <span data-en>Pooped? v1.0 is polishing its final flush for iOS—100% free, zero ads, and zero accounts. Want early TestFlight access or have an idea for a 3D throne?</span>
+        <span data-zh>「随你便」v1.0 正在进行上架前最后打磨——完全免费、零广告、免注册。想提前体验 TestFlight 或投稿新马桶创意？欢迎联系开发者！</span>
+      </p>
+      <div class="modal-actions">
+        <a href="mailto:astrojacobli@gmail.com?subject=Pooped%3F%20TestFlight%20%2F%20Launch%20Notify" class="btn btn-primary">
+          <span data-en>Request TestFlight / Notify Me</span>
+          <span data-zh>邮件联系 · 申请抢先体验</span>
+        </a>
+        <button type="button" class="btn btn-secondary" data-close-modal>
+          <span data-en>Close</span>
+          <span data-zh>先逛逛</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
 </body>
 </html>

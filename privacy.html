@@ -1,118 +1,158 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy / 隐私政策 — Pooped? (随你便)</title>
-  <style>
-    :root {
-      --bg: #faf8f5;
-      --card: #ffffff;
-      --text: #1f1b18;
-      --muted: #6c635b;
-      --accent: #8b5a2b;
-      --border: #e8e1d9;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #141210;
-        --card: #1e1b18;
-        --text: #f4efe9;
-        --muted: #a69c92;
-        --accent: #c88d55;
-        --border: #302a25;
-      }
-    }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-    }
-    main { max-width: 720px; margin: 0 auto; padding: 40px 20px 80px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 28px;
-      margin-bottom: 24px;
-    }
-    h1 { margin-top: 0; }
-    h2 { margin-top: 24px; font-size: 1.15rem; }
-    .meta { color: var(--muted); font-size: 0.92rem; margin-bottom: 20px; }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    ul { padding-left: 20px; }
-  </style>
+  <meta name="description" content="Privacy Policy for Pooped? (随你便) iOS app. Zero data collected, zero custom servers, zero ads, and private Apple iCloud sync." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Sticky Frosted-Glass Apple Navigation -->
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-icon">
+          <img class="icon-light" src="assets/icon-light.png" alt="Pooped? App Icon" />
+          <img class="icon-dark" src="assets/icon-dark.png" alt="Pooped? App Icon" />
+        </span>
+        <span data-en>Pooped?</span>
+        <span data-zh>随你便</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html#features"><span data-en>Features</span><span data-zh>功能亮点</span></a>
+        <a href="index.html#museum"><span data-en>3D Museum</span><span data-zh>3D 宝座馆</span></a>
+        <a href="privacy.html" class="active"><span data-en>Privacy</span><span data-zh>隐私政策</span></a>
+        <a href="support.html"><span data-en>Support</span><span data-zh>帮助支持</span></a>
+      </nav>
+
+      <div class="nav-controls">
+        <div class="segmented" role="group" aria-label="Language">
+          <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-set-lang="zh" aria-pressed="false">中文</button>
+        </div>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme">☾</button>
+      </div>
+    </div>
+  </header>
+
   <main>
-    <p><a href="index.html">← Back to Pooped? / 返回首页</a> · <a href="support.html">Support &amp; FAQ / 帮助支持</a></p>
+    <section class="subpage-hero">
+      <div class="container-narrow">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span data-en>Data Not Collected · Zero Trackers</span>
+          <span data-zh>不收集任何数据 · 零追踪</span>
+        </div>
+        <h1>
+          <span data-en>Privacy Policy</span>
+          <span data-zh>隐私政策</span>
+        </h1>
+        <p>
+          <span data-en>Pooped? is architected so your personal bathroom logs stay yours—never collected, never sold, and never visible to the developer.</span>
+          <span data-zh>「随你便」从底层架构守护你的私密记录——不收集、不出售、不设自建服务器，开发者也无法查看你的任何数据。</span>
+        </p>
+        <div class="jump-pills">
+          <a href="#policy-en" class="jump-pill">English Version</a>
+          <a href="#policy-zh" class="jump-pill">简体中文版</a>
+          <a href="support.html" class="jump-pill"><span data-en>Support &amp; FAQ →</span><span data-zh>帮助与支持 →</span></a>
+        </div>
+      </div>
+    </section>
 
-    <article class="card">
-      <h1>Privacy Policy</h1>
-      <p class="meta">App: <strong>Pooped?</strong> (Bundle ID: <code>com.jiaxuanli.PoopCalendar</code>) · Effective Date: December 26, 2026</p>
+    <section class="doc-section">
+      <div class="container-narrow">
+        <!-- English Policy (Always visible for App Store compliance) -->
+        <article id="policy-en" class="doc-card reveal">
+          <h2>Privacy Policy (English)</h2>
+          <p class="doc-meta">App: <strong>Pooped?</strong> (Bundle ID: <code>com.jiaxuanli.PoopCalendar</code>) · Effective Date: December 26, 2026</p>
 
-      <h2>1. Data Not Collected</h2>
-      <p><strong>Pooped?</strong> does not collect, sell, rent, or transmit your personal data to the developer or any third party. The app runs with zero custom backend servers, zero analytics SDKs, zero advertising networks, and zero tracking code.</p>
+          <h3>1. Data Not Collected</h3>
+          <p><strong>Pooped?</strong> does not collect, sell, rent, or transmit your personal data to the developer or any third party. The app runs with zero custom backend servers, zero analytics SDKs, zero advertising networks, and zero tracking code.</p>
 
-      <h2>2. Where Your Data Lives</h2>
-      <ul>
-        <li><strong>On-Device Storage:</strong> All logs, moods, private notes, streaks, and unlocked awards are stored locally on your device using Apple SwiftData and UserDefaults.</li>
-        <li><strong>Optional Private iCloud Sync:</strong> If iCloud is enabled on your device, your personal records sync privately across your own Apple devices using your personal Apple iCloud (CloudKit <code>privateCloudDatabase</code>). The developer cannot view, access, or decrypt your iCloud data.</li>
-        <li><strong>Optional Circles (Apple CloudKit <code>CKShare</code>):</strong> If you explicitly opt in to Circles and invite or join friends via an Apple iCloud Share link, only live check-in summary status (chosen display name, avatar emoji, today’s count, streak, last log time, latest vibe emoji, and preset 1-tap nudges) is shared directly between invited participants via Apple’s CloudKit shared zones. <strong>Private text notes are never uploaded or shared.</strong></li>
-      </ul>
+          <h3>2. Where Your Data Lives</h3>
+          <ul>
+            <li><strong>On-Device Storage:</strong> All logs, moods, private notes, streaks, and unlocked awards are stored locally on your device using Apple SwiftData and UserDefaults.</li>
+            <li><strong>Optional Private iCloud Sync:</strong> If iCloud is enabled on your device, your personal records sync privately across your own Apple devices using your personal Apple iCloud (CloudKit <code>privateCloudDatabase</code>). The developer cannot view, access, or decrypt your iCloud data.</li>
+            <li><strong>Optional Circles (Apple CloudKit <code>CKShare</code>):</strong> If you explicitly opt in to Circles and invite or join friends via an Apple iCloud Share link, only live check-in summary status (chosen display name, avatar emoji, today’s count, streak, last log time, latest vibe emoji, and preset 1-tap nudges) is shared directly between invited participants via Apple’s CloudKit shared zones. <strong>Private text notes are never uploaded or shared.</strong></li>
+          </ul>
 
-      <h2>3. Device Permissions (All Optional)</h2>
-      <ul>
-        <li><strong>Face ID / Passcode Lock:</strong> Used solely on-device to unlock the app when Privacy Lock is enabled in Settings. Biometric authentication is handled exclusively by iOS.</li>
-        <li><strong>Notifications:</strong> Used for optional local daily reminders and silent CloudKit sync updates for Circles.</li>
-        <li><strong>Photo Library (Add-Only):</strong> Requested only when you tap <em>Save Photo</em> to export a Collectible Share Card to your Photos. Pooped? never reads or accesses your existing photos, and Collectible Cards never include log times, daily counts, or private notes.</li>
-      </ul>
+          <h3>3. Device Permissions (All Optional)</h3>
+          <ul>
+            <li><strong>Face ID / Passcode Lock:</strong> Used solely on-device to unlock the app when Privacy Lock is enabled in Settings. Biometric authentication is handled exclusively by iOS.</li>
+            <li><strong>Notifications:</strong> Used for optional local daily reminders and silent CloudKit sync updates for Circles.</li>
+            <li><strong>Photo Library (Add-Only):</strong> Requested only when you tap <em>Save Photo</em> to export a Collectible Share Card to your Photos. Pooped? never reads or accesses your existing photos, and Collectible Cards never include log times, daily counts, or private notes.</li>
+          </ul>
 
-      <h2>4. Free &amp; Ad-Free</h2>
-      <p>Version 1.0 of <strong>Pooped?</strong> is completely free, with no advertisements, no subscriptions, and no in-app purchases.</p>
+          <h3>4. Free &amp; Ad-Free</h3>
+          <p>Version 1.0 of <strong>Pooped?</strong> is completely free, with no advertisements, no subscriptions, and no in-app purchases.</p>
 
-      <h2>5. Managing &amp; Deleting Your Data</h2>
-      <ul>
-        <li><strong>Personal Logs:</strong> Edit or delete any entry anytime inside the app, export your history to CSV, or uninstall the app to remove all local data.</li>
-        <li><strong>Circles Cloud Data:</strong> Tap <em>Leave Circle</em> to remove your status record from a shared circle, <em>Delete Circle</em> (as owner) to delete the shared CloudKit zone for all participants, or <em>Turn Off Circles</em> in your Circle Profile to leave all circles and return to solo mode.</li>
-      </ul>
-      <p>Questions about privacy? Email <a href="mailto:astrojacobli@gmail.com?subject=Pooped%3F%20Privacy">astrojacobli@gmail.com</a> or visit our <a href="support.html">Support page</a>.</p>
-    </article>
+          <h3>5. Managing &amp; Deleting Your Data</h3>
+          <ul>
+            <li><strong>Personal Logs:</strong> Edit or delete any entry anytime inside the app, export your history to CSV, or uninstall the app to remove all local data.</li>
+            <li><strong>Circles Cloud Data:</strong> Tap <em>Leave Circle</em> to remove your status record from a shared circle, <em>Delete Circle</em> (as owner) to delete the shared CloudKit zone for all participants, or <em>Turn Off Circles</em> in your Circle Profile to leave all circles and return to solo mode.</li>
+          </ul>
+          <p>Questions about privacy? Email <a href="mailto:astrojacobli@gmail.com?subject=Pooped%3F%20Privacy">astrojacobli@gmail.com</a> or visit our <a href="support.html">Support page</a>.</p>
+        </article>
 
-    <article class="card" lang="zh-Hans">
-      <h1>隐私政策</h1>
-      <p class="meta">应用名称：<strong>随你便</strong>（Bundle ID：<code>com.jiaxuanli.PoopCalendar</code>）· 生效日期：2026 年 12 月 26 日</p>
+        <!-- Simplified Chinese Policy (Always visible for App Store compliance) -->
+        <article id="policy-zh" class="doc-card reveal" lang="zh-Hans">
+          <h2>隐私政策（简体中文）</h2>
+          <p class="doc-meta">应用名称：<strong>随你便</strong>（Bundle ID：<code>com.jiaxuanli.PoopCalendar</code>）· 生效日期：2026 年 12 月 26 日</p>
 
-      <h2>1. 不收集任何个人数据</h2>
-      <p><strong>随你便</strong> 不会收集、出售或向开发者及任何第三方传输你的个人数据。应用不运营任何自建后端服务器，不含第三方统计 SDK、广告插件或跨应用追踪代码。</p>
+          <h3>1. 不收集任何个人数据</h3>
+          <p><strong>随你便</strong> 不会收集、出售或向开发者及任何第三方传输你的个人数据。应用不运营任何自建后端服务器，不含第三方统计 SDK、广告插件或跨应用追踪代码。</p>
 
-      <h2>2. 数据存储方式</h2>
-      <ul>
-        <li><strong>本地存储：</strong> 所有打卡记录、心情标签、私密备注、连续天数与成就徽章默认仅存储在你的设备本地（Apple SwiftData / UserDefaults）。</li>
-        <li><strong>可选 iCloud 私有同步：</strong> 开启系统 iCloud 时，你的个人记录仅通过你本人的 Apple iCloud（CloudKit 私有库）在本人设备间同步，开发者无法查看、访问或解密你的数据。</li>
-        <li><strong>可选「圈子」共享（Apple CloudKit <code>CKShare</code>）：</strong> 仅当你主动开启圈子并通过 Apple iCloud 共享链接邀请或加入亲友时，才会向受邀成员同步实时打卡状态（自选昵称、头像表情、今日次数、连续天数、最近打卡时间、心情表情及预设一键提醒）。<strong>你的私密文字备注永远不会上传或分享。</strong></li>
-      </ul>
+          <h3>2. 数据存储方式</h3>
+          <ul>
+            <li><strong>本地存储：</strong> 所有打卡记录、心情标签、私密备注、连续天数与成就徽章默认仅存储在你的设备本地（Apple SwiftData / UserDefaults）。</li>
+            <li><strong>可选 iCloud 私有同步：</strong> 开启系统 iCloud 时，你的个人记录仅通过你本人的 Apple iCloud（CloudKit 私有库）在本人设备间同步，开发者无法查看、访问或解密你的数据。</li>
+            <li><strong>可选「圈子」共享（Apple CloudKit <code>CKShare</code>）：</strong> 仅当你主动开启圈子并通过 Apple iCloud 共享链接邀请或加入亲友时，才会向受邀成员同步实时打卡状态（自选昵称、头像表情、今日次数、连续天数、最近打卡时间、心情表情及预设一键提醒）。<strong>你的私密文字备注永远不会上传或分享。</strong></li>
+          </ul>
 
-      <h2>3. 设备权限说明（均为可选）</h2>
-      <ul>
-        <li><strong>面容 ID / 密码锁：</strong> 仅在你在设置中开启隐私锁时用于本地解锁应用，生物识别全程由 iOS 系统本地完成。</li>
-        <li><strong>通知权限：</strong> 仅用于触发你自行开启的本地每日提醒，以及圈子的静默 CloudKit 数据刷新。</li>
-        <li><strong>相册权限（仅写入）：</strong> 仅当你主动点击「保存到相册」导出收藏分享卡时申请。应用绝不读取你的现有相册内容，且生成的收藏分享卡默认不包含具体排便时间、次数或私密备注。</li>
-      </ul>
+          <h3>3. 设备权限说明（均为可选）</h3>
+          <ul>
+            <li><strong>面容 ID / 密码锁：</strong> 仅在你在设置中开启隐私锁时用于本地解锁应用，生物识别全程由 iOS 系统本地完成。</li>
+            <li><strong>通知权限：</strong> 仅用于触发你自行开启的本地每日提醒，以及圈子的静默 CloudKit 数据刷新。</li>
+            <li><strong>相册权限（仅写入）：</strong> 仅当你主动点击「保存到相册」导出收藏分享卡时申请。应用绝不读取你的现有相册内容，且生成的收藏分享卡默认不包含具体排便时间、次数或私密备注。</li>
+          </ul>
 
-      <h2>4. 完全免费且无广告</h2>
-      <p><strong>随你便</strong> v1.0 完全免费使用，不含任何广告、订阅或应用内购买项目。</p>
+          <h3>4. 完全免费且无广告</h3>
+          <p><strong>随你便</strong> v1.0 完全免费使用，不含任何广告、订阅或应用内购买项目。</p>
 
-      <h2>5. 数据管理与删除</h2>
-      <ul>
-        <li><strong>个人记录：</strong> 你随时可在应用内编辑或删除任意记录、导出 CSV 文件，或直接卸载应用清除本地数据。</li>
-        <li><strong>圈子云端数据：</strong> 在圈子设置中点击「退出圈子」会删除你在该共享圈中的状态记录；圈主点击「删除圈子」会彻底销毁该共享分区；在个人圈子资料中点击「关闭圈子」即可退出所有圈子并回到单人模式。</li>
-      </ul>
-      <p>如有任何隐私疑问，欢迎发送邮件至 <a href="mailto:astrojacobli@gmail.com?subject=%E9%9A%8F%E4%BD%A0%E4%BE%BF%20%E9%9A%90%E7%A7%81%E5%92%A8%E8%AF%A2">astrojacobli@gmail.com</a> 或访问 <a href="support.html">帮助与支持页面</a>。</p>
-    </article>
+          <h3>5. 数据管理与删除</h3>
+          <ul>
+            <li><strong>个人记录：</strong> 你随时可在应用内编辑或删除任意记录、导出 CSV 文件，或直接卸载应用清除本地数据。</li>
+            <li><strong>圈子云端数据：</strong> 在圈子设置中点击「退出圈子」会删除你在该共享圈中的状态记录；圈主点击「删除圈子」会彻底销毁该共享分区；在个人圈子资料中点击「关闭圈子」即可退出所有圈子并回到单人模式。</li>
+          </ul>
+          <p>如有任何隐私疑问，欢迎发送邮件至 <a href="mailto:astrojacobli@gmail.com?subject=%E9%9A%8F%E4%BD%A0%E4%BE%BF%20%E9%9A%90%E7%A7%81%E5%92%A8%E8%AF%A2">astrojacobli@gmail.com</a> 或访问 <a href="support.html">帮助与支持页面</a>。</p>
+        </article>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-disclaimer">
+        <span data-en>Pooped? (随你便) is a lighthearted personal habit tracker for fun and daily mindfulness. It does not provide medical advice, diagnosis, or treatment.</span>
+        <span data-zh>「随你便」(Pooped?) 是一款轻松有趣的个人习惯记录工具，仅供日常娱乐与自我观察，不构成任何医疗建议、诊断或治疗。</span>
+      </p>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Jiaxuan Li · Pooped? / 随你便</span>
+        <div class="footer-links">
+          <a href="index.html"><span data-en>Overview</span><span data-zh>首页</span></a>
+          <a href="privacy.html"><span data-en>Privacy Policy</span><span data-zh>隐私政策</span></a>
+          <a href="support.html"><span data-en>Support &amp; FAQ</span><span data-zh>帮助与支持</span></a>
+          <a href="mailto:astrojacobli@gmail.com?subject=Pooped%3F%20Privacy"><span data-en>Contact</span><span data-zh>联系作者</span></a>
+          <a href="https://github.com/pooped-app" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
 </body>
 </html>

@@ -1,80 +1,191 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Support &amp; FAQ / 帮助与支持 — Pooped? (随你便)</title>
-  <style>
-    :root {
-      --bg: #faf8f5;
-      --card: #ffffff;
-      --text: #1f1b18;
-      --muted: #6c635b;
-      --accent: #8b5a2b;
-      --border: #e8e1d9;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #141210;
-        --card: #1e1b18;
-        --text: #f4efe9;
-        --muted: #a69c92;
-        --accent: #c88d55;
-        --border: #302a25;
-      }
-    }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-    }
-    main { max-width: 720px; margin: 0 auto; padding: 40px 20px 80px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 28px;
-      margin-bottom: 22px;
-    }
-    h1 { margin-top: 0; }
-    h2 { margin-top: 22px; font-size: 1.1rem; }
-    .muted { color: var(--muted); }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-  </style>
+  <meta name="description" content="Support, FAQ, and direct developer contact for Pooped? (随你便), the minimalist daily poop tracker for iPhone." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Sticky Frosted-Glass Apple Navigation -->
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-icon">
+          <img class="icon-light" src="assets/icon-light.png" alt="Pooped? App Icon" />
+          <img class="icon-dark" src="assets/icon-dark.png" alt="Pooped? App Icon" />
+        </span>
+        <span data-en>Pooped?</span>
+        <span data-zh>随你便</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html#features"><span data-en>Features</span><span data-zh>功能亮点</span></a>
+        <a href="index.html#museum"><span data-en>3D Museum</span><span data-zh>3D 宝座馆</span></a>
+        <a href="privacy.html"><span data-en>Privacy</span><span data-zh>隐私政策</span></a>
+        <a href="support.html" class="active"><span data-en>Support</span><span data-zh>帮助支持</span></a>
+      </nav>
+
+      <div class="nav-controls">
+        <div class="segmented" role="group" aria-label="Language">
+          <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-set-lang="zh" aria-pressed="false">中文</button>
+        </div>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme">☾</button>
+      </div>
+    </div>
+  </header>
+
   <main>
-    <p><a href="index.html">← Back to Pooped? / 返回首页</a> · <a href="privacy.html">Privacy Policy / 隐私政策</a></p>
+    <section class="subpage-hero">
+      <div class="container-narrow">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span data-en>Help Center · Direct Indie Support</span>
+          <span data-zh>帮助中心 · 开发者直连支持</span>
+        </div>
+        <h1>
+          <span data-en>Support &amp; FAQ</span>
+          <span data-zh>帮助与常见问题</span>
+        </h1>
+        <p>
+          <span data-en>Quick answers about Collectible Cards, iCloud Circles, unlocking 3D Thrones, and managing your data.</span>
+          <span data-zh>关于 3D 宝座解锁、高清收藏分享卡、iCloud 亲友圈子与数据备份的常见解答。</span>
+        </p>
+      </div>
+    </section>
 
-    <section class="card">
-      <h1>Support &amp; FAQ · 帮助与支持</h1>
-      <p class="muted">Need help with <strong>Pooped? / 随你便</strong>? Here are answers to common questions.</p>
+    <section class="doc-section">
+      <div class="container-narrow">
+        <div class="faq-list reveal">
+          <details class="faq-item" open>
+            <summary>
+              <span data-en>How do I share or save a Collectible Card?</span>
+              <span data-zh>如何生成并保存收藏分享卡？</span>
+            </summary>
+            <div class="faq-body">
+              <p>
+                <span data-en>Open the <strong>Awards</strong> tab and tap any unlocked medal or 3D throne (you can spin a 3D throne to your favorite angle first), then tap <strong>Share Collectible Card</strong> to save it to Photos or share directly. Collectible cards never include log times, daily counts, or private notes.</span>
+                <span data-zh>打开底部的「<strong>成就</strong>」标签页，点击任意已解锁的精工勋章或 3D 宝座（你可以先把 3D 马桶旋转到最喜欢的角度），再点击「<strong>生成收藏分享卡</strong>」即可保存到相册或直接转发给好友。收藏分享卡默认绝不包含具体排便时间、次数或私密备注。</span>
+              </p>
+            </div>
+          </details>
 
-      <h2>How do I share or save a Collectible Card? / 如何生成并保存收藏分享卡？</h2>
-      <p>Open the <strong>Awards</strong> tab and tap any unlocked medal or 3D throne (you can spin a 3D throne to your favorite angle first), then tap <strong>Share Collectible Card</strong> (生成收藏分享卡) to save it to Photos or share directly. Collectible cards never include log times, daily counts, or private notes.</p>
+          <details class="faq-item">
+            <summary>
+              <span data-en>How do I invite friends to a Circle?</span>
+              <span data-zh>如何邀请好友或另一半加入「圈子」？</span>
+            </summary>
+            <div class="faq-body">
+              <p>
+                <span data-en>Make sure you are signed into iCloud on your iPhone. Open <strong>Circles</strong> (top-right icon on Today), create a circle, and tap <strong>Invite</strong> to send an Apple iCloud share link via Messages, WeChat, or AirDrop. Friends can tap the link directly or paste it under <strong>Join via Link</strong>.</span>
+                <span data-zh>请先确认 iPhone 已登录 Apple iCloud。点击首页右上角的「<strong>圈子</strong>」图标，创建一个圈子后点击「<strong>邀请</strong>」，通过微信、短信或隔空投送发送 Apple iCloud 共享链接。好友直接轻点链接或在应用内选择「通过链接加入」即可。</span>
+              </p>
+            </div>
+          </details>
 
-      <h2>How do I invite friends to a Circle? / 如何邀请好友加入「圈子」？</h2>
-      <p>Make sure you are signed into iCloud on your iPhone. Open <strong>Circles</strong> (top-right icon on Today), create a circle, and tap <strong>Invite</strong> to send an Apple iCloud share link via Messages, WeChat, or AirDrop. Friends can tap the link directly or paste it under <strong>Join via Link</strong>.</p>
+          <details class="faq-item">
+            <summary>
+              <span data-en>Are my private notes ever shared in Circles?</span>
+              <span data-zh>加入「圈子」后，我的私密备注会被分享吗？</span>
+            </summary>
+            <div class="faq-body">
+              <p>
+                <span data-en>Never. Circles only shares live summary status (display name, avatar emoji, today’s count, streak, latest time, and vibe emoji). Your personal text notes stay strictly on your own device.</span>
+                <span data-zh>绝对不会。圈子仅在受邀成员之间同步实时打卡状态摘要（昵称、头像表情、今日次数、连续天数、最近打卡时间及心情标签），你的私密文字备注永远只保留在本地设备中。</span>
+              </p>
+            </div>
+          </details>
 
-      <h2>Are my notes ever shared in Circles? / 「圈子」会分享我的私密备注吗？</h2>
-      <p>Never. Circles only shares live summary status (display name, avatar emoji, today’s count, streak, latest time, and vibe emoji). Your personal notes stay strictly on your own device.</p>
+          <details class="faq-item">
+            <summary>
+              <span data-en>How do I edit or backfill a missed day?</span>
+              <span data-zh>忘记打卡了，如何补记或修改历史记录？</span>
+            </summary>
+            <div class="faq-body">
+              <p>
+                <span data-en>Open the <strong>Calendar</strong> tab (or tap any day on the Today 7-day strip) to view, edit, delete, or add a past log with its exact time, vibe tag, and note.</span>
+                <span data-zh>打开「<strong>日历</strong>」标签页（或直接轻点首页 7 天记录条中的任意一天），即可查看、修改、删除或补记过去任意日期的记录、体感标签与备注。</span>
+              </p>
+            </div>
+          </details>
 
-      <h2>How do I edit or backfill a missed day? / 如何补记或修改历史记录？</h2>
-      <p>Open the <strong>Calendar</strong> tab (or tap any day on the Today 7-day strip) to view, edit, delete, or add a past log.</p>
+          <details class="faq-item">
+            <summary>
+              <span data-en>How do I unlock the 9 3D Collectible Thrones?</span>
+              <span data-zh>如何解锁全部 9 座 3D 限量宝座？</span>
+            </summary>
+            <div class="faq-body">
+              <p>
+                <span data-en>Tap any locked throne on the <strong>Awards</strong> tab to view its live progress bar and unlock criteria—from Rustic Pit Outhouse (3 Tough sessions) and Ceramic Squat Pan (5 Express sessions) up to the Solid 18K Gold Throne (100-day streak).</span>
+                <span data-zh>在「<strong>成就</strong>」页面点击任意未解锁的宝座，即可查看实时进度条与解锁条件——从复古旱厕（3 次费劲体验）、经典蹲厕（5 次秒杀时刻），一路收藏到百日连胜专属的「18K 纯金宝座」。</span>
+              </p>
+            </div>
+          </details>
 
-      <h2>How do I unlock the 3D Collectible Thrones? / 如何解锁 3D 限量宝座？</h2>
-      <p>Tap any locked throne on the <strong>Awards</strong> tab to view its progress bar and unlock rule—from Rustic Outhouse (3 Tough sessions) and Ceramic Squat Pan (5 Express sessions) up to the Solid 18K Gold Throne (100-day streak).</p>
+          <details class="faq-item">
+            <summary>
+              <span data-en>How do I export or delete my data?</span>
+              <span data-zh>如何导出备份或彻底删除我的数据？</span>
+            </summary>
+            <div class="faq-body">
+              <p>
+                <span data-en>Open <strong>Settings</strong> inside the app to export your complete history to CSV anytime. You can delete individual logs anytime, leave or delete Circles in Circle Settings, or uninstall the app to remove all local data. See our <a href="privacy.html">Privacy Policy</a> for full details.</span>
+                <span data-zh>在应用内打开「<strong>设置</strong>」即可随时一键导出全部历史记录为 CSV 文件。你可以随时删除单条记录、在圈子设置中退出或销毁圈子，或直接卸载应用以清除本地数据。详情请参阅 <a href="privacy.html">隐私政策</a>。</span>
+              </p>
+            </div>
+          </details>
+        </div>
 
-      <h2>Disclaimer / 免责声明</h2>
-      <p>Pooped? (随你便) is a lighthearted personal habit tracker for fun and daily mindfulness. It does not provide medical advice, diagnosis, or treatment.</p>
+        <div class="support-contact-grid reveal">
+          <div class="contact-tile">
+            <h3><span data-en>Email the Developer</span><span data-zh>给开发者发邮件</span></h3>
+            <p>
+              <span data-en>Bug reports, feature requests, or wild ideas for new 3D thrones? Write directly to Jiaxuan.</span>
+              <span data-zh>遇到 Bug、有功能建议，或者脑洞大开的新 3D 马桶点子？欢迎直接邮件联系作者。</span>
+            </p>
+            <a class="btn btn-primary" style="align-self:flex-start;padding:10px 18px;font-size:0.86rem;" href="mailto:astrojacobli@gmail.com?subject=Pooped%3F%20Support">
+              astrojacobli@gmail.com
+            </a>
+          </div>
 
-      <h2>Contact &amp; Feedback / 联系开发者与反馈</h2>
-      <p>Questions, bug reports, or new throne ideas? Email the developer directly at <a href="mailto:astrojacobli@gmail.com?subject=Pooped%3F%20Support">astrojacobli@gmail.com</a> or visit <a href="https://github.com/pooped-app">github.com/pooped-app</a>.</p>
-      <p>如有使用问题、Bug 反馈或新马桶/功能建议，欢迎直接发邮件联系开发者：<a href="mailto:astrojacobli@gmail.com?subject=%E9%9A%8F%E4%BD%A0%E4%BE%BF%20%E5%8F%8D%E9%A6%88">astrojacobli@gmail.com</a>。</p>
+          <div class="contact-tile">
+            <h3><span data-en>GitHub &amp; Updates</span><span data-zh>GitHub 主页</span></h3>
+            <p>
+              <span data-en>Follow project updates and public release notes for Pooped? / 随你便 on GitHub.</span>
+              <span data-zh>在 GitHub 关注「随你便」的公开更新与项目动态。</span>
+            </p>
+            <a class="btn btn-secondary" style="align-self:flex-start;padding:10px 18px;font-size:0.86rem;" href="https://github.com/pooped-app" target="_blank" rel="noopener">
+              github.com/pooped-app →
+            </a>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-disclaimer">
+        <span data-en>Pooped? (随你便) is a lighthearted personal habit tracker for fun and daily mindfulness. It does not provide medical advice, diagnosis, or treatment.</span>
+        <span data-zh>「随你便」(Pooped?) 是一款轻松有趣的个人习惯记录工具，仅供日常娱乐与自我观察，不构成任何医疗建议、诊断或治疗。</span>
+      </p>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Jiaxuan Li · Pooped? / 随你便</span>
+        <div class="footer-links">
+          <a href="index.html"><span data-en>Overview</span><span data-zh>首页</span></a>
+          <a href="privacy.html"><span data-en>Privacy Policy</span><span data-zh>隐私政策</span></a>
+          <a href="support.html"><span data-en>Support &amp; FAQ</span><span data-zh>帮助与支持</span></a>
+          <a href="mailto:astrojacobli@gmail.com?subject=Pooped%3F%20Support"><span data-en>Contact</span><span data-zh>联系作者</span></a>
+          <a href="https://github.com/pooped-app" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
 </body>
 </html>
